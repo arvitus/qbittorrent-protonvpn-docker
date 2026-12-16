@@ -4,7 +4,7 @@
 services:
   gluetun:
     extends: { file: services/_base.yaml, service: base }
-    image: ghcr.io/qdm12/gluetun:v3 # v3 line: fixes without breaking changes
+    image: qmcaw/gluetun:latest
     container_name: gluetun
     cap_add: [NET_ADMIN]
     devices: [/dev/net/tun:/dev/net/tun]
