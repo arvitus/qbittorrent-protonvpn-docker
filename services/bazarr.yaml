@@ -7,7 +7,7 @@ services:
     container_name: bazarr
     profiles: [bazarr, all]
     ports:
-      - ${BIND_ADDRESS:-127.0.0.1}:6767:6767
+      - ${BIND_ADDRESS:-127.0.0.1}:${BAZARR_PORT:-6767}:${BAZARR_PORT:-6767}
     volumes:
       - ${CONFIG_DIR:-./config}/bazarr:/config
       - ${DATA_DIR:-./data}/media:/data/media

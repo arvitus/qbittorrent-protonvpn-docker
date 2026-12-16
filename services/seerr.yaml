@@ -11,11 +11,11 @@ services:
     security_opt: [no-new-privileges:true]
     cap_drop: [ALL]
     ports:
-      - ${BIND_ADDRESS:-127.0.0.1}:5055:5055
+      - ${BIND_ADDRESS:-127.0.0.1}:${SEERR_PORT:-5055}:${SEERR_PORT:-5055}
     volumes:
       - ${CONFIG_DIR:-./config}/seerr:/app/config
     healthcheck:
-      test: [CMD, wget, -q, --spider, http://localhost:5055/api/v1/settings/public]
+      test: [CMD, wget, -q, --spider, "http://localhost:${SEERR_PORT:-5055}/api/v1/settings/public"]
       interval: 30s
       timeout: 5s
       start_period: 30s

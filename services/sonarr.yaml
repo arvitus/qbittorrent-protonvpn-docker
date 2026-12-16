@@ -7,13 +7,13 @@ services:
     container_name: sonarr
     profiles: [sonarr, all]
     ports:
-      - ${BIND_ADDRESS:-127.0.0.1}:8989:8989
+      - ${BIND_ADDRESS:-127.0.0.1}:${SONARR_PORT:-8989}:${SONARR_PORT:-8989}
     volumes:
       - ${CONFIG_DIR:-./config}/sonarr:/config
       # Whole data tree: one mount so imports are instant hardlinks, not copies.
       - ${DATA_DIR:-./data}:/data
     healthcheck:
-      test: [CMD, curl, -fsS, -o, /dev/null, http://localhost:8989/ping]
+      test: [CMD, curl, -fsS, -o, /dev/null, "http://localhost:${SONARR_PORT:-8989}/ping"]
       interval: 30s
       timeout: 5s
       start_period: 60s
