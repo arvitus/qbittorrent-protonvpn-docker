@@ -10,11 +10,11 @@ services:
       driver: json-file
       options:
         max-size: 10m
-        max-file: "3"
+        max-file: 3
     labels:
       # Only containers carrying this label are touched by the optional
       # watchtower module.
-      com.centurylinklabs.watchtower.enable: "true"
+      com.centurylinklabs.watchtower.enable: true
   # LinuxServer.io images: run as your user so files stay editable.
   lsio:
     extends: base

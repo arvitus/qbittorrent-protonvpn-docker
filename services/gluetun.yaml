@@ -16,9 +16,9 @@ services:
       WIREGUARD_PRIVATE_KEY: ${WIREGUARD_PRIVATE_KEY:?set WIREGUARD_PRIVATE_KEY in .env}
       SERVER_COUNTRIES: ${SERVER_COUNTRIES:-}
       SERVER_CITIES: ${SERVER_CITIES:-}
-      PORT_FORWARD_ONLY: "on" # only P2P servers that support port forwarding
-      VPN_PORT_FORWARDING: "on"
-      VPN_PORT_FORWARDING_UP_COMMAND: "/bin/sh -c 'until wget -qO- --retry-connrefused --post-data \"json={\\\"listen_port\\\":{{PORTS}}}\" http://127.0.0.1:${QBT_WEBUI_PORT:-8080}/api/v2/app/setPreferences; do echo \"Waiting for qBittorrent...\"; sleep 2; done'"
+      PORT_FORWARD_ONLY: on # only P2P servers that support port forwarding
+      VPN_PORT_FORWARDING: on
+      VPN_PORT_FORWARDING_UP_COMMAND: /bin/sh -c 'until wget -qO- --retry-connrefused --post-data "json={\"listen_port\":{{PORTS}}}" http://127.0.0.1:${QBT_WEBUI_PORT:-8080}/api/v2/app/setPreferences; do echo \"Waiting for qBittorrent...\"; sleep 2; done'
     volumes:
       - ${CONFIG_DIR:-./config}/gluetun:/gluetun 
     ports:
