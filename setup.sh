@@ -21,7 +21,7 @@ pgid="$(env_get PGID)"; pgid="${pgid:-1000}"
 # Layout recommended by the TRaSH guides: torrents and media side by side
 # under one root, so the *arr apps can hardlink instead of copying.
 dirs=(
-  "$config_dir"/{qbittorrent,prowlarr,sonarr,radarr,lidarr,bazarr,jellyfin,seerr}
+  "$config_dir"/{gluetun,qbittorrent,prowlarr,sonarr,radarr,lidarr,bazarr,jellyfin,seerr}
   "$data_dir"/torrents/{incomplete,tv,movies,music}
   "$data_dir"/media/{tv,movies,music}
 )
