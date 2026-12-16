@@ -14,7 +14,7 @@ env_get() {
 }
 
 config_dir="$(env_get CONFIG_DIR)"; config_dir="${config_dir:-./config}"
-data_dir="$(env_get DATA_DIR)";     data_dir="${data_dir:-./data}"
+data_dir="$(env_get DATA_DIR)"; data_dir="${data_dir:-./data}"
 puid="$(env_get PUID)"; puid="${puid:-1000}"
 pgid="$(env_get PGID)"; pgid="${pgid:-1000}"
 
