@@ -18,11 +18,8 @@ services:
       VPN_PORT_FORWARDING: "on"
       VPN_PORT_FORWARDING_UP_COMMAND: "/bin/sh -c 'until wget -qO- --retry-connrefused --post-data \"json={\\\"listen_port\\\":{{PORTS}}}\" http://127.0.0.1:${QBT_WEBUI_PORT:-8080}/api/v2/app/setPreferences; do echo \"Waiting for qBittorrent...\"; sleep 2; done'"
     volumes:
-      - gluetun-config:/gluetun
+      - ${CONFIG_DIR:-./config}/gluetun:/gluetun 
     ports:
       # qBittorrent's Web UI is served from this network namespace.
       - ${BIND_ADDRESS:-127.0.0.1}:${QBT_WEBUI_PORT:-8080}:${QBT_WEBUI_PORT:-8080}
     # Healthcheck comes from the image and checks the tunnel itself.
-
-volumes:
-  gluetun-config:
