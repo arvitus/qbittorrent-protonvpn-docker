@@ -1,34 +1,3 @@
-<div align="right">
-  <details>
-    <summary >🌐 Language</summary>
-    <div>
-      <div align="center">
-        <a href="https://openaitx.github.io/view.html?user=torrentsec&project=qbittorrent-protonvpn-docker&lang=en">English</a>
-        | <a href="https://openaitx.github.io/view.html?user=torrentsec&project=qbittorrent-protonvpn-docker&lang=zh-CN">简体中文</a>
-        | <a href="https://openaitx.github.io/view.html?user=torrentsec&project=qbittorrent-protonvpn-docker&lang=zh-TW">繁體中文</a>
-        | <a href="https://openaitx.github.io/view.html?user=torrentsec&project=qbittorrent-protonvpn-docker&lang=ja">日本語</a>
-        | <a href="https://openaitx.github.io/view.html?user=torrentsec&project=qbittorrent-protonvpn-docker&lang=ko">한국어</a>
-        | <a href="https://openaitx.github.io/view.html?user=torrentsec&project=qbittorrent-protonvpn-docker&lang=hi">हिन्दी</a>
-        | <a href="https://openaitx.github.io/view.html?user=torrentsec&project=qbittorrent-protonvpn-docker&lang=th">ไทย</a>
-        | <a href="https://openaitx.github.io/view.html?user=torrentsec&project=qbittorrent-protonvpn-docker&lang=fr">Français</a>
-        | <a href="https://openaitx.github.io/view.html?user=torrentsec&project=qbittorrent-protonvpn-docker&lang=de">Deutsch</a>
-        | <a href="https://openaitx.github.io/view.html?user=torrentsec&project=qbittorrent-protonvpn-docker&lang=es">Español</a>
-        | <a href="https://openaitx.github.io/view.html?user=torrentsec&project=qbittorrent-protonvpn-docker&lang=it">Italiano</a>
-        | <a href="https://openaitx.github.io/view.html?user=torrentsec&project=qbittorrent-protonvpn-docker&lang=ru">Русский</a>
-        | <a href="https://openaitx.github.io/view.html?user=torrentsec&project=qbittorrent-protonvpn-docker&lang=pt">Português</a>
-        | <a href="https://openaitx.github.io/view.html?user=torrentsec&project=qbittorrent-protonvpn-docker&lang=nl">Nederlands</a>
-        | <a href="https://openaitx.github.io/view.html?user=torrentsec&project=qbittorrent-protonvpn-docker&lang=pl">Polski</a>
-        | <a href="https://openaitx.github.io/view.html?user=torrentsec&project=qbittorrent-protonvpn-docker&lang=ar">العربية</a>
-        | <a href="https://openaitx.github.io/view.html?user=torrentsec&project=qbittorrent-protonvpn-docker&lang=fa">فارسی</a>
-        | <a href="https://openaitx.github.io/view.html?user=torrentsec&project=qbittorrent-protonvpn-docker&lang=tr">Türkçe</a>
-        | <a href="https://openaitx.github.io/view.html?user=torrentsec&project=qbittorrent-protonvpn-docker&lang=vi">Tiếng Việt</a>
-        | <a href="https://openaitx.github.io/view.html?user=torrentsec&project=qbittorrent-protonvpn-docker&lang=id">Bahasa Indonesia</a>
-        | <a href="https://openaitx.github.io/view.html?user=torrentsec&project=qbittorrent-protonvpn-docker&lang=as">অসমীয়া</a>
-      </div>
-    </div>
-  </details>
-</div>
-
 # qBittorrent + ProtonVPN + *arr stack in Docker
 
 > [!WARNING]
@@ -64,7 +33,7 @@ You need Docker with the Compose plugin, v2.24 or newer, and a **paid**
 ProtonVPN plan. Port forwarding isn't available on the free plan.
 
 ```sh
-git clone https://github.com/torrentsec/qbittorrent-protonvpn-docker.git
+git clone https://github.com/arvitus/qbittorrent-protonvpn-docker.git
 cd qbittorrent-protonvpn-docker
 ./setup.sh
 ```
@@ -106,18 +75,18 @@ COMPOSE_PROFILES=prowlarr,flaresolverr,sonarr,radarr,jellyfin,seerr
 `COMPOSE_PROFILES=all` turns on everything except Watchtower. After changing
 the list, run `docker compose up -d --remove-orphans`.
 
-| Profile        | What it does                                       | Web UI |
-|----------------|----------------------------------------------------|--------|
-| *(always on)*  | **qBittorrent** behind **Gluetun**                 | `:8080` |
-| `prowlarr`     | Indexer manager. Feeds every *arr app.             | `:9696` |
-| `flaresolverr` | Gets past Cloudflare challenges for some indexers. | internal only |
-| `sonarr`       | TV series                                          | `:8989` |
-| `radarr`       | Movies                                             | `:7878` |
-| `lidarr`       | Music                                              | `:8686` |
-| `bazarr`       | Subtitles for Sonarr and Radarr                    | `:6767` |
-| `jellyfin`     | Media server                                       | `:8096` |
-| `seerr`        | Request portal that sends requests to Sonarr and Radarr | `:5055` |
-| `watchtower`   | Nightly automatic image updates. Mounts the Docker socket, so it is opt-in only. | none |
+| Profile        | What it does                                                                     | Web UI        |
+| -------------- | -------------------------------------------------------------------------------- | ------------- |
+| *(always on)*  | **qBittorrent** behind **Gluetun**                                               | `:8080`       |
+| `prowlarr`     | Indexer manager. Feeds every *arr app.                                           | `:9696`       |
+| `flaresolverr` | Gets past Cloudflare challenges for some indexers.                               | internal only |
+| `sonarr`       | TV series                                                                        | `:8989`       |
+| `radarr`       | Movies                                                                           | `:7878`       |
+| `lidarr`       | Music                                                                            | `:8686`       |
+| `bazarr`       | Subtitles for Sonarr and Radarr                                                  | `:6767`       |
+| `jellyfin`     | Media server                                                                     | `:8096`       |
+| `seerr`        | Request portal that sends requests to Sonarr and Radarr                          | `:5055`       |
+| `watchtower`   | Nightly automatic image updates. Mounts the Docker socket, so it is opt-in only. | none          |
 
 Readarr isn't included because the project has been retired.
 
@@ -157,15 +126,15 @@ prowlarr  sonarr   radarr    lidarr    bazarr   jellyfin   seerr
 Containers reach each other by service name. The one exception is
 qBittorrent, which you reach through **`gluetun`**.
 
-| In                  | Add                                    | Address |
-|---------------------|----------------------------------------|---------|
-| Sonarr/Radarr/Lidarr | Download client → qBittorrent         | Host `gluetun`, port `8080`, category `tv` / `movies` / `music` |
-| Sonarr/Radarr/Lidarr | Root folder                           | `/data/media/tv`, `/data/media/movies`, `/data/media/music` |
-| Prowlarr            | Settings → Apps → Sonarr, Radarr, …    | `http://sonarr:8989`, `http://radarr:7878`, … (Prowlarr server: `http://prowlarr:9696`) |
-| Prowlarr            | Settings → Indexers → FlareSolverr     | `http://flaresolverr:8191`, then tag the indexers that need it |
-| Bazarr              | Settings → Sonarr / Radarr             | Host `sonarr` / `radarr` |
-| Jellyfin            | Libraries                              | `/data/media/tv`, `/data/media/movies`, `/data/media/music` |
-| Seerr               | Jellyfin, Sonarr, Radarr               | `http://jellyfin:8096`, `sonarr`, `radarr` |
+| In                   | Add                                 | Address                                                                                 |
+| -------------------- | ----------------------------------- | --------------------------------------------------------------------------------------- |
+| Sonarr/Radarr/Lidarr | Download client → qBittorrent       | Host `gluetun`, port `8080`, category `tv` / `movies` / `music`                         |
+| Sonarr/Radarr/Lidarr | Root folder                         | `/data/media/tv`, `/data/media/movies`, `/data/media/music`                             |
+| Prowlarr             | Settings → Apps → Sonarr, Radarr, … | `http://sonarr:8989`, `http://radarr:7878`, … (Prowlarr server: `http://prowlarr:9696`) |
+| Prowlarr             | Settings → Indexers → FlareSolverr  | `http://flaresolverr:8191`, then tag the indexers that need it                          |
+| Bazarr               | Settings → Sonarr / Radarr          | Host `sonarr` / `radarr`                                                                |
+| Jellyfin             | Libraries                           | `/data/media/tv`, `/data/media/movies`, `/data/media/music`                             |
+| Seerr                | Jellyfin, Sonarr, Radarr            | `http://jellyfin:8096`, `sonarr`, `radarr`                                              |
 
 Each app's API key is under **Settings → General** in that app.
 
