@@ -3,8 +3,6 @@
 # Safe to re-run; it never overwrites existing values or files.
 set -euo pipefail
 
-cd "$(dirname "$0")/.."
-
 if [[ ! -f .env ]]; then
   cp .env.example .env
   echo "Created .env from .env.example"
@@ -14,13 +12,6 @@ fi
 env_get() {
   sed -n "s/^$1=//p" .env | tail -n1 | sed -e 's/^["'\'']//' -e 's/["'\'']$//'
 }
-
-# Generate the Gluetun API key if it is still empty.
-if [[ -z "$(env_get GSP_GTN_API_KEY)" ]]; then
-  key="$(head -c 48 /dev/urandom | base64 | LC_ALL=C tr -dc 'A-Za-z0-9' | cut -c1-32)"
-  sed -i.bak "s/^GSP_GTN_API_KEY=.*/GSP_GTN_API_KEY=${key}/" .env && rm -f .env.bak
-  echo "Generated GSP_GTN_API_KEY"
-fi
 
 config_dir="$(env_get CONFIG_DIR)"; config_dir="${config_dir:-./config}"
 data_dir="$(env_get DATA_DIR)";     data_dir="${data_dir:-./data}"

@@ -46,15 +46,17 @@ A modular Docker Compose stack:
 
 ## Contents
 
-- [Quick start](#quick-start)
-- [Choosing services](#choosing-services)
-- [How it fits together](#how-it-fits-together)
-- [Wiring the apps together](#wiring-the-apps-together)
-- [Configuration reference](#configuration-reference)
-- [Everyday commands](#everyday-commands)
-- [Troubleshooting](#troubleshooting)
-- [Upgrading from older versions](#upgrading-from-older-versions)
-- [Repository layout](#repository-layout)
+- [qBittorrent + ProtonVPN + \*arr stack in Docker](#qbittorrent--protonvpn--arr-stack-in-docker)
+  - [Contents](#contents)
+  - [Quick start](#quick-start)
+  - [Choosing services](#choosing-services)
+  - [How it fits together](#how-it-fits-together)
+  - [Wiring the apps together](#wiring-the-apps-together)
+  - [Configuration reference](#configuration-reference)
+  - [Everyday commands](#everyday-commands)
+  - [Troubleshooting](#troubleshooting)
+  - [Repository layout](#repository-layout)
+  - [License](#license)
 
 ## Quick start
 
@@ -64,12 +66,11 @@ ProtonVPN plan. Port forwarding isn't available on the free plan.
 ```sh
 git clone https://github.com/torrentsec/qbittorrent-protonvpn-docker.git
 cd qbittorrent-protonvpn-docker
-./scripts/setup.sh
+./setup.sh
 ```
 
-`setup.sh` creates `.env`, generates the Gluetun API key, and creates the
-`config/` and `data/` folders with the right owner. It never overwrites
-anything, so you can re-run it safely.
+`setup.sh` creates `.env` and the `config/` and `data/` folders with the right owner.
+It never overwrites anything, so you can re-run it safely.
 
 1. **Get a WireGuard key.** Open
    <https://account.proton.me/u/0/vpn/WireGuard>, enable **NAT-PMP (Port
@@ -87,10 +88,8 @@ anything, so you can re-run it safely.
    `admin`; get the temporary password with
    `docker logs qbittorrent 2>&1 | grep -i password`. Then, under
    **Tools → Options**:
-   - **Web UI:** set a permanent password. Then either enable **Bypass
-     authentication for clients on localhost**, or put the username and
-     password in `QBT_USERNAME` and `QBT_PASSWORD` in `.env`. The port-sync
-     mod needs one of the two.
+   - **Web UI:** set a permanent password. Also enable **Bypass
+     authentication for clients on localhost**, so gluetun can update the forwarded port.
    - **Downloads:** set **Default Save Path** to `/data/torrents`. Enable
      **Keep incomplete torrents in** and set it to
      `/data/torrents/incomplete`.
@@ -175,20 +174,18 @@ Each app's API key is under **Settings → General** in that app.
 All settings live in `.env`. The full list with comments is in
 [`.env.example`](.env.example).
 
-| Variable | Default | Purpose |
-|----------|---------|---------|
-| `COMPOSE_PROFILES` | *(empty)* | Optional services to run. |
-| `WIREGUARD_PRIVATE_KEY` | required | ProtonVPN WireGuard key with NAT-PMP enabled. |
-| `SERVER_COUNTRIES` / `SERVER_CITIES` | any | Server filters, comma-separated. |
-| `GSP_GTN_API_KEY` | required | Shared secret between Gluetun and the port-sync mod. |
-| `QBT_WEBUI_PORT` | `8080` | qBittorrent Web UI port. |
-| `QBT_USERNAME` / `QBT_PASSWORD` | *(empty)* | Optional qBittorrent login for the port-sync mod. |
-| `PUID` / `PGID` / `UMASK` | `1000` / `1000` / `002` | Owner and permissions of files the containers create. |
-| `TZ` | `Etc/UTC` | Timezone, for example `Europe/London`. |
-| `BIND_ADDRESS` | `127.0.0.1` | Host address the Web UIs are published on. |
-| `CONFIG_DIR` | `./config` | Per-app settings and databases. Back this up. |
-| `DATA_DIR` | `./data` | Torrents and media. Must be one filesystem for hardlinks to work. |
-| `WATCHTOWER_SCHEDULE` | `0 0 4 * * *` | When Watchtower checks for updates (6-field cron). |
+| Variable                             | Default                 | Purpose                                                           |
+| ------------------------------------ | ----------------------- | ----------------------------------------------------------------- |
+| `COMPOSE_PROFILES`                   | *(empty)*               | Optional services to run.                                         |
+| `WIREGUARD_PRIVATE_KEY`              | required                | ProtonVPN WireGuard key with NAT-PMP enabled.                     |
+| `SERVER_COUNTRIES` / `SERVER_CITIES` | any                     | Server filters, comma-separated.                                  |
+| `QBT_WEBUI_PORT`                     | `8080`                  | qBittorrent Web UI port.                                          |
+| `PUID` / `PGID` / `UMASK`            | `1000` / `1000` / `002` | Owner and permissions of files the containers create.             |
+| `TZ`                                 | `Etc/UTC`               | Timezone, for example `Europe/London`.                            |
+| `BIND_ADDRESS`                       | `127.0.0.1`             | Host address the Web UIs are published on.                        |
+| `CONFIG_DIR`                         | `./config`              | Per-app settings and databases. Back this up.                     |
+| `DATA_DIR`                           | `./data`                | Torrents and media. Must be one filesystem for hardlinks to work. |
+| `WATCHTOWER_SCHEDULE`                | `0 0 4 * * *`           | When Watchtower checks for updates (6-field cron).                |
 
 If you leave a required value empty, Compose stops with an error that names
 the variable.
@@ -212,34 +209,15 @@ docker logs gluetun 2>&1 | grep -i "port forwarded"     # the port ProtonVPN for
 
 ## Troubleshooting
 
-| Symptom | Things to check |
-|---------|-----------------|
-| `required variable ... is missing a value` | That variable is empty in `.env`. |
-| Gluetun keeps restarting or stays unhealthy | Run `docker logs gluetun`. Usually the key is wrong, or no port-forwarding server matches your country or city filter. |
-| No forwarded port in Gluetun's logs | The WireGuard config was made without **NAT-PMP**. Generate a new one and update the key. |
-| qBittorrent's port never updates | Check the port-sync messages in `docker logs qbittorrent`. A 401 from Gluetun means `GSP_GTN_API_KEY` doesn't match. A qBittorrent auth error means localhost bypass is off and `QBT_USERNAME`/`QBT_PASSWORD` aren't set. |
-| Sonarr or Radarr can't reach qBittorrent | Use host `gluetun`, not `qbittorrent`. |
-| Imports are copies, not hardlinks | `DATA_DIR` spans more than one filesystem, or an app has a different mount. Use the paths in [Wiring](#wiring-the-apps-together). |
-| `Permission denied` on config or data | Run `sudo chown -R $PUID:$PGID config data`, using your values. |
-| A Web UI is unreachable from another device | Set `BIND_ADDRESS=0.0.0.0` and run `docker compose up -d`. |
-
-## Upgrading from older versions
-
-1. Stop the old stack from the old checkout: `docker compose down`, or
-   `docker-compose down` if you used the old command.
-2. `git pull`, then run `./scripts/setup.sh`.
-3. Move your existing data into the new layout:
-   - qBittorrent settings: `mv qbittorrent config/qbittorrent`
-   - Downloads: move them into `data/torrents/`, then update the save paths in
-     qBittorrent. If you used `MNT_DOWNLOAD_LOCATION`, set `DATA_DIR` to the
-     parent folder instead.
-4. Compare your old `.env` with `.env.example`:
-   - **Renamed:** `GSP_QBT_USERNAME`/`GSP_QBT_PASSWORD` →
-     `QBT_USERNAME`/`QBT_PASSWORD`.
-   - **Removed:** `GLUETUN_USER`, `GLUETUN_PASS`, `GSP_QBITTORRENT_PORT`,
-     `MNT_DOWNLOAD_LOCATION` and `QBT_DOWNLOAD_LOCATION`.
-5. Watchtower is now opt-in. Add `watchtower` to `COMPOSE_PROFILES` if you
-   want it.
+| Symptom                                     | Things to check                                                                                                                                                                                                           |
+| ------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `required variable ... is missing a value`  | That variable is empty in `.env`.                                                                                                                                                                                         |
+| Gluetun keeps restarting or stays unhealthy | Run `docker logs gluetun`. Usually the key is wrong, or no port-forwarding server matches your country or city filter.                                                                                                    |
+| No forwarded port in Gluetun's logs         | The WireGuard config was made without **NAT-PMP**. Generate a new one and update the key.                                                                                                                                 |
+| Sonarr or Radarr can't reach qBittorrent    | Use host `gluetun`, not `qbittorrent`.                                                                                                                                                                                    |
+| Imports are copies, not hardlinks           | `DATA_DIR` spans more than one filesystem, or an app has a different mount. Use the paths in [Wiring](#wiring-the-apps-together).                                                                                         |
+| `Permission denied` on config or data       | Run `sudo chown -R $PUID:$PGID config data`, using your values.                                                                                                                                                           |
+| A Web UI is unreachable from another device | Set `BIND_ADDRESS=0.0.0.0` and run `docker compose up -d`.                                                                                                                                                                |
 
 ## Repository layout
 
@@ -247,7 +225,7 @@ docker logs gluetun 2>&1 | grep -i "port forwarded"     # the port ProtonVPN for
 compose.yaml          entry point: includes every module
 services/_base.yaml   shared defaults (restart, logging, TZ, PUID/PGID, labels)
 services/<name>.yaml  one file per service
-scripts/setup.sh      one-time setup (.env, API key, folders)
+setup.sh              one-time setup (.env,  folders)
 .env.example          every setting, documented
 ```
 
