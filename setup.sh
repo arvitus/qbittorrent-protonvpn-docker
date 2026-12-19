@@ -27,6 +27,8 @@ dirs=(
 )
 mkdir -p "${dirs[@]}"
 
+scripts/configure.sh generate_qbittorrent_config
+
 # Docker would create missing folders as root; hand them to PUID:PGID.
 if [[ "$(stat -c '%u:%g' "$data_dir" 2>/dev/null || stat -f '%u:%g' "$data_dir")" != "$puid:$pgid" ]]; then
   if [[ $EUID -eq 0 ]]; then
