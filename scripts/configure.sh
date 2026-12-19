@@ -241,31 +241,31 @@ setup() {
     profiles=$(env_get COMPOSE_PROFILES)
     profiles="${profiles//,/ }"
 
-    if [[ " $profiles " != *" sonarr "* ]]; then
+    if [[ " $profiles " == *" sonarr "* ]]; then
         healthcheck sonarr || return 1
         add_download_client sonarr || return 1
         add_root_folder sonarr || return 1
     fi
-    if [[ " $profiles " != *" radarr "* ]]; then
+    if [[ " $profiles " == *" radarr "* ]]; then
         healthcheck radarr || return 1
         add_download_client radarr || return 1
         add_root_folder radarr || return 1
     fi
-    if [[ " $profiles " != *" lidarr "* ]]; then
+    if [[ " $profiles " == *" lidarr "* ]]; then
         healthcheck lidarr || return 1
         add_download_client lidarr || return 1
         add_root_folder lidarr || return 1
     fi
 
-    if [[ " $profiles " != *" prowlarr "* ]]; then
+    if [[ " $profiles " == *" prowlarr "* ]]; then
         healthcheck prowlarr || return 1
-        if [[ " $profiles " != *" sonarr "* ]]; then
+        if [[ " $profiles " == *" sonarr "* ]]; then
             add_application sonarr || return 1
         fi
-        if [[ " $profiles " != *" radarr "* ]]; then
+        if [[ " $profiles " == *" radarr "* ]]; then
             add_application radarr || return 1
         fi
-        if [[ " $profiles " != *" lidarr "* ]]; then
+        if [[ " $profiles " == *" lidarr "* ]]; then
             add_application lidarr || return 1
         fi
     fi
