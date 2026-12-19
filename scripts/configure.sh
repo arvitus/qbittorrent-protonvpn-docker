@@ -137,6 +137,7 @@ generate_qbittorrent_config() {
     APIKey=$api_key
     LocalHostAuth=false
     " > "$config_path"
+    set +o noclobber
 }
 
 add_download_client() {
