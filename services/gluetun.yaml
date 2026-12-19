@@ -4,7 +4,7 @@
 services:
   gluetun:
     extends: { file: services/_base.yaml, service: base }
-    image: qmcaw/gluetun:latest
+    image: qmcgaw/gluetun:latest
     container_name: gluetun
     cap_add: 
       - NET_ADMIN
