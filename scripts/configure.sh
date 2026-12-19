@@ -271,10 +271,10 @@ setup() {
     fi
 
     echo "Setup complete. Configured qBittorrent as download client \
-    for Sonarr, Radarr, Lidarr (if activated), added them as applications \
-    in Prowlarr and set their root folders."
+for Sonarr, Radarr, Lidarr (if activated), added them as applications \
+in Prowlarr and set their root folders."
     echo "You still have to set up your indexers in Prowlarr, add Sonarr and Radarr \
-    in Bazarr and configure Jellyfin and Seerr to your liking. See the README for details."
+in Bazarr and configure Jellyfin and Seerr to your liking. See the README for details."
 }
 
 "$method" "$service"
