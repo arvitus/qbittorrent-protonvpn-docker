@@ -135,8 +135,7 @@ Session\TempPathEnabled=true
 
 [WebUI]
 APIKey=$api_key
-LocalHostAuth=false \
-    " > "$config_path"
+LocalHostAuth=false" > "$config_path"
     set +o noclobber
 }
 
