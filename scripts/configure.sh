@@ -125,17 +125,17 @@ generate_qbittorrent_config() {
     done
     
     set -o noclobber
-    echo "
-    [BitTorrent] 
-    Session\DefaultSavePath=/data/torrents
-    Session\Interface=tun0
-    Session\InterfaceName=tun0
-    Session\TempPath=/data/torrents/incomplete
-    Session\TempPathEnabled=true
-    
-    [WebUI]
-    APIKey=$api_key
-    LocalHostAuth=false
+    echo "\
+[BitTorrent]
+Session\DefaultSavePath=/data/torrents
+Session\Interface=tun0
+Session\InterfaceName=tun0
+Session\TempPath=/data/torrents/incomplete
+Session\TempPathEnabled=true
+
+[WebUI]
+APIKey=$api_key
+LocalHostAuth=false \
     " > "$config_path"
     set +o noclobber
 }
