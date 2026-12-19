@@ -152,6 +152,7 @@ add_download_client() {
     qbittorrent_api_key=$(get_api_key qbittorrent) || return 1
     qbittorrent_port=$(get_port qbittorrent) || return 1
     
+    echo "Adding qBittorrent as download client for $1..."
     curl --silent --fail-with-body \
         -X POST "$base_url/downloadclient?forceSave=true" \
         -H "X-Api-Key: $api_key" \
@@ -183,6 +184,7 @@ add_root_folder() {
 
     root_folder="/data/media/$category"
 
+    echo "Adding root folder $root_folder to $1..."
     curl --silent --fail-with-body \
         -X POST "$base_url/rootfolder" \
         -H "X-Api-Key: $api_key" \
@@ -207,6 +209,7 @@ add_application() {
     app_url="http://$1:$app_port"
     app_api_key=$(get_api_key "$1") || return 1
 
+    echo "Adding $1 to Prowlarr..."
     curl --silent --fail-with-body \
         -X POST "$base_api_url/applications" \
         -H "X-Api-Key: $api_key" \
@@ -233,6 +236,7 @@ healthcheck() {
     local base_url
     base_url=$(get_url "$1") || return 1
 
+    echo "Waiting for $1..."
     curl -fsS -o /dev/null --retry 6 --retry-all-errors "$base_url/ping"
 }
 
