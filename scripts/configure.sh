@@ -113,7 +113,10 @@ get_api_base_url() {
 }
 
 generate_qbittorrent_config() {
-    local api_key chars index
+    local config_path api_key chars index
+    config_path=$(get_config_path qbittorrent)
+    mkdir -p $(dirname "$config_path")
+
     api_key="qbt_"
     chars="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789"
     for ((i = 0; i < 28; i++)); do
@@ -133,7 +136,7 @@ generate_qbittorrent_config() {
     [WebUI]
     APIKey=$api_key
     LocalHostAuth=false
-    " > $(get_config_path qbittorrent)
+    " > "$config_path"
 }
 
 add_download_client() {
