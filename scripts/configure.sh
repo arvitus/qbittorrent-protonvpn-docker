@@ -31,20 +31,20 @@ env_get() {
 config_dir=$(env_get CONFIG_DIR); config_dir="${config_dir:-./config}"
 
 get_name() {
-    if [ "$1" == "qbittorrent" ]; then echo "qBittorrent"
+    if [[ "$1" == "qbittorrent" ]]; then echo "qBittorrent"
     else echo "${1^}"  # capitalize first letter
     fi
 }
 
 get_port() {
-    if [ "$1" == "prowlarr" ]; then echo ${PROWLARR_PORT:-9696}
-    elif [ "$1" == "sonarr" ]; then echo ${SONARR_PORT:-8989}
-    elif [ "$1" == "radarr" ]; then echo ${RADARR_PORT:-7878}
-    elif [ "$1" == "lidarr" ]; then echo ${LIDARR_PORT:-8686}
-    elif [ "$1" == "bazarr" ]; then echo ${BAZARR_PORT:-6767}
-    elif [ "$1" == "jellyfin" ]; then echo ${JELLYFIN_PORT:-8096}
-    elif [ "$1" == "seerr" ]; then echo ${SEERR_PORT:-5055}
-    elif [ "$1" == "qbittorrent" ]; then echo ${QBT_WEBUI_PORT:-8080}
+    if [[ "$1" == "prowlarr" ]]; then echo ${PROWLARR_PORT:-9696}
+    elif [[ "$1" == "sonarr" ]]; then echo ${SONARR_PORT:-8989}
+    elif [[ "$1" == "radarr" ]]; then echo ${RADARR_PORT:-7878}
+    elif [[ "$1" == "lidarr" ]]; then echo ${LIDARR_PORT:-8686}
+    elif [[ "$1" == "bazarr" ]]; then echo ${BAZARR_PORT:-6767}
+    elif [[ "$1" == "jellyfin" ]]; then echo ${JELLYFIN_PORT:-8096}
+    elif [[ "$1" == "seerr" ]]; then echo ${SEERR_PORT:-5055}
+    elif [[ "$1" == "qbittorrent" ]]; then echo ${QBT_WEBUI_PORT:-8080}
     else
         return 1
     fi
@@ -57,13 +57,13 @@ get_url() {
 }
 
 get_config_path() {
-    if [ "$1" == "prowlarr" ]; then echo "$config_dir/$1/config.xml"
-    elif [ "$1" == "sonarr" ]; then echo "$config_dir/$1/config.xml"
-    elif [ "$1" == "radarr" ]; then echo "$config_dir/$1/config.xml"
-    elif [ "$1" == "lidarr" ]; then echo "$config_dir/$1/config.xml"
-    elif [ "$1" == "bazarr" ]; then echo "$config_dir/$1/config/config.yaml"
-    elif [ "$1" == "seerr" ]; then echo "$config_dir/$1/settings.json"
-    elif [ "$1" == "qbittorrent" ]; then echo "$config_dir/$1/qBittorrent/qBittorrent.conf"
+    if [[ "$1" == "prowlarr" ]]; then echo "$config_dir/$1/config.xml"
+    elif [[ "$1" == "sonarr" ]]; then echo "$config_dir/$1/config.xml"
+    elif [[ "$1" == "radarr" ]]; then echo "$config_dir/$1/config.xml"
+    elif [[ "$1" == "lidarr" ]]; then echo "$config_dir/$1/config.xml"
+    elif [[ "$1" == "bazarr" ]]; then echo "$config_dir/$1/config/config.yaml"
+    elif [[ "$1" == "seerr" ]]; then echo "$config_dir/$1/settings.json"
+    elif [[ "$1" == "qbittorrent" ]]; then echo "$config_dir/$1/qBittorrent/qBittorrent.conf"
     else
         return 1
     fi
@@ -72,19 +72,19 @@ get_config_path() {
 get_api_key() {
     local config_file
     config_file=$(get_config_path $1)
-    if [ "$1" == "prowlarr" ]; then
+    if [[ "$1" == "prowlarr" ]]; then
         grep -oP '(?<=<ApiKey>)[^<]+(?=</ApiKey>)' $config_file
-    elif [ "$1" == "sonarr" ]; then
+    elif [[ "$1" == "sonarr" ]]; then
         grep -oP '(?<=<ApiKey>)[^<]+(?=</ApiKey>)' $config_file
-    elif [ "$1" == "radarr" ]; then
+    elif [[ "$1" == "radarr" ]]; then
         grep -oP '(?<=<ApiKey>)[^<]+(?=</ApiKey>)' $config_file
-    elif [ "$1" == "lidarr" ]; then
+    elif [[ "$1" == "lidarr" ]]; then
         grep -oP '(?<=<ApiKey>)[^<]+(?=</ApiKey>)' $config_file
-    elif [ "$1" == "bazarr" ]; then
+    elif [[ "$1" == "bazarr" ]]; then
         grep -oP '(?<=apikey: )[^ ]+' $config_file
-    elif [ "$1" == "seerr" ]; then
+    elif [[ "$1" == "seerr" ]]; then
         grep -oP '(?<="apiKey": ")[^"]+' $config_file
-    elif [ "$1" == "qbittorrent" ]; then
+    elif [[ "$1" == "qbittorrent" ]]; then
         grep -oP '(?<=APIKey=).*' $config_file
     else
         return 1
@@ -92,9 +92,9 @@ get_api_key() {
 }
 
 get_category() {
-    if [ "$1" == "sonarr" ]; then echo tv
-    elif [ "$1" == "radarr" ]; then echo movies
-    elif [ "$1" == "lidarr" ]; then echo music
+    if [[ "$1" == "sonarr" ]]; then echo tv
+    elif [[ "$1" == "radarr" ]]; then echo movies
+    elif [[ "$1" == "lidarr" ]]; then echo music
     else
         return 1
     fi
@@ -103,10 +103,10 @@ get_category() {
 get_api_base_url() {
     local url
     url=$(get_url "$1") || return 1
-    if [ "$1" == "radarr" ]; then echo "$url/api/v3"
-    elif [ "$1" == "sonarr" ]; then echo "$url/api/v3"
-    elif [ "$1" == "lidarr" ]; then echo "$url/api/v1"
-    elif [ "$1" == "prowlarr" ]; then echo "$url/api/v1"
+    if [[ "$1" == "radarr" ]]; then echo "$url/api/v3"
+    elif [[ "$1" == "sonarr" ]]; then echo "$url/api/v3"
+    elif [[ "$1" == "lidarr" ]]; then echo "$url/api/v1"
+    elif [[ "$1" == "prowlarr" ]]; then echo "$url/api/v1"
     else
         return 1
     fi
@@ -114,8 +114,8 @@ get_api_base_url() {
 
 generate_qbittorrent_config() {
     local api_key chars index
-    api_key='qbt_'
-    chars='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789'
+    api_key="qbt_"
+    chars="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789"
     for ((i = 0; i < 28; i++)); do
         index=$((RANDOM % ${#chars}))
         api_key+="${chars:index:1}"
@@ -137,7 +137,7 @@ generate_qbittorrent_config() {
 }
 
 add_download_client() {
-    if [ ! "$1" =~ ^(sonarr|radarr|lidarr)$ ]; then
+    if [[ ! "$1" =~ ^(sonarr|radarr|lidarr)$ ]]; then
         return 1
     fi
 
@@ -169,7 +169,7 @@ add_download_client() {
 }
 
 add_root_folder() {
-    if [ ! "$1" =~ ^(sonarr|radarr|lidarr)$ ]; then
+    if [[ ! "$1" =~ ^(sonarr|radarr|lidarr)$ ]]; then
         return 1
     fi
 
@@ -190,7 +190,7 @@ add_root_folder() {
 }
 
 add_application() {
-    if [ ! "$1" =~ ^(sonarr|radarr|lidarr)$ ]; then
+    if [[ ! "$1" =~ ^(sonarr|radarr|lidarr)$ ]]; then
         return 1
     fi
 
@@ -223,7 +223,7 @@ add_application() {
 }
 
 healthcheck() {
-    if [ ! "$1" =~ ^(sonarr|radarr|lidarr|prowlarr)$ ]; then
+    if [[ ! "$1" =~ ^(sonarr|radarr|lidarr|prowlarr)$ ]]; then
         return 1
     fi
 
