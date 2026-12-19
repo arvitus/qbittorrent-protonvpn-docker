@@ -152,7 +152,7 @@ add_download_client() {
     qbittorrent_api_key=$(get_api_key qbittorrent) || return 1
     qbittorrent_port=$(get_port qbittorrent) || return 1
     
-    curl --fail-with-body \
+    curl --silent --fail-with-body \
         -X POST "$base_url/downloadclient?forceSave=true" \
         -H "X-Api-Key: $api_key" \
         -H "Content-Type: application/json" \
@@ -183,7 +183,7 @@ add_root_folder() {
 
     root_folder="/data/media/$category"
 
-    curl --fail-with-body \
+    curl --silent --fail-with-body \
         -X POST "$base_url/rootfolder" \
         -H "X-Api-Key: $api_key" \
         -H "Content-Type: application/json" \
@@ -207,7 +207,7 @@ add_application() {
     app_url="http://$1:$app_port"
     app_api_key=$(get_api_key "$1") || return 1
 
-    curl --fail-with-body \
+    curl --silent --fail-with-body \
         -X POST "$base_api_url/applications" \
         -H "X-Api-Key: $api_key" \
         -H "Content-Type: application/json" \
