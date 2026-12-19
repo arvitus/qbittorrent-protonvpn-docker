@@ -3,6 +3,9 @@
 # Safe to re-run; it never overwrites existing values or files.
 set -euo pipefail
 
+dir=$(realpath "$0" | sed 's|\(.*\)/.*|\1|')
+cd $(dirname "$dir")
+
 if [[ ! -f .env ]]; then
   cp .env.example .env
   echo "Created .env from .env.example"
