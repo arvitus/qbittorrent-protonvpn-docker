@@ -3,7 +3,7 @@
 services:
   jellyfin:
     extends: { file: services/_base.yaml, service: lsio }
-    image: lscr.io/linuxserver/jellyfin:latest
+    image: jellyfin/jellyfin:latest
     container_name: jellyfin
     profiles: [jellyfin, all]
     ports:
