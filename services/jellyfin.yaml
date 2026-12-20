@@ -19,4 +19,4 @@ services:
       timeout: 5s
       start_period: 60s
 volumes:
-  - jellyfin-cache
+  jellyfin-cache:
