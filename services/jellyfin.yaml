@@ -7,7 +7,8 @@ services:
     container_name: jellyfin
     profiles: [jellyfin, all]
     ports:
-      - ${BIND_ADDRESS:-127.0.0.1}:${JELLYFIN_PORT:-8096}:${JELLYFIN_PORT:-8096}
+      - ${BIND_ADDRESS:-127.0.0.1}:${JELLYFIN_PORT:-8096}:${JELLYFIN_PORT:-8096}/tcp
+      - 7359:7359/udp # client discovery, cannot be bound to localhost only
     volumes:
       - ${CONFIG_DIR:-./config}/jellyfin:/config
       - ${DATA_DIR:-./data}/media:/data/media:ro
