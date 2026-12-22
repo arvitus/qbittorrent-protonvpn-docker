@@ -18,6 +18,7 @@ env_get() {
 
 config_dir="$(env_get CONFIG_DIR)"; config_dir="${config_dir:-./config}"
 data_dir="$(env_get DATA_DIR)"; data_dir="${data_dir:-./data}"
+cache_dir="$(env_get CACHE_DIR)"; cache_dir="${cache_dir:-./.cache}"
 puid="$(env_get PUID)"; puid="${puid:-1000}"
 pgid="$(env_get PGID)"; pgid="${pgid:-1000}"
 
@@ -25,6 +26,7 @@ pgid="$(env_get PGID)"; pgid="${pgid:-1000}"
 # under one root, so the *arr apps can hardlink instead of copying.
 dirs=(
   "$config_dir"/{gluetun,qbittorrent,prowlarr,sonarr,radarr,lidarr,bazarr,jellyfin,seerr}
+  "$cache_dir"/{jellyfin}
   "$data_dir"/torrents/{incomplete,tv,movies,music}
   "$data_dir"/media/{tv,movies,music}
 )
@@ -35,11 +37,11 @@ scripts/configure.sh generate_qbittorrent_config
 # Docker would create missing folders as root; hand them to PUID:PGID.
 if [[ "$(stat -c '%u:%g' "$data_dir" 2>/dev/null || stat -f '%u:%g' "$data_dir")" != "$puid:$pgid" ]]; then
   if [[ $EUID -eq 0 ]]; then
-    chown -R "$puid:$pgid" "$config_dir" "$data_dir"
+    chown -R "$puid:$pgid" "$config_dir" "$data_dir" "$cache_dir"
   elif [[ "$(id -u)" == "$puid" ]]; then
     : # already ours
   else
-    echo "Note: run 'sudo chown -R $puid:$pgid $config_dir $data_dir' so containers can write there."
+    echo "Note: run 'sudo chown -R $puid:$pgid $config_dir $data_dir $cache_dir' so containers can write there."
   fi
 fi
 
