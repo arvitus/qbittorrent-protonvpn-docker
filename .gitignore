@@ -8,7 +8,6 @@ auth.txt
 config/
 data/
 .cache/
-.tmp/
 
 # Paths used by older versions of this repo
 qbittorrent/
