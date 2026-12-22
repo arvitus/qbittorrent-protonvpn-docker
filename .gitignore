@@ -7,6 +7,8 @@ auth.txt
 # Runtime data created by the containers
 config/
 data/
+cache/
+tmp/
 
 # Paths used by older versions of this repo
 qbittorrent/

@@ -11,12 +11,11 @@ services:
       - 7359:7359/udp # client discovery, cannot be bound to localhost only
     volumes:
       - ${CONFIG_DIR:-./config}/jellyfin:/config
-      - jellyfin-cache:/cache
+      - ${CACHE_DIR:-./cache}/jellyfin:/cache
+      - ${TMP_DIR:-./tmp}/jellyfin/transcode:/transcode
       - ${DATA_DIR:-./data}/media:/data/media:ro
     healthcheck:
       test: [CMD, curl, -fsS, -o, /dev/null, "http://localhost:${JELLYFIN_PORT:-8096}/health"]
       interval: 30s
       timeout: 5s
       start_period: 60s
-volumes:
-  jellyfin-cache:
