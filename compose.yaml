@@ -28,4 +28,4 @@ include:
 networks:
   shared:
     name: ${EXTERNAL_NETWORK:-}
-    external: ${${EXTERNAL_NETWORK:+true}:-false}
+    external: ${EXTERNAL_NETWORK:+true}
