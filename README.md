@@ -148,18 +148,20 @@ Each app's API key is under **Settings → General** in that app.
 All settings live in `.env`. The full list with comments is in
 [`.env.example`](.env.example).
 
-| Variable                             | Default                 | Purpose                                                           |
-| ------------------------------------ | ----------------------- | ----------------------------------------------------------------- |
-| `COMPOSE_PROFILES`                   | *(empty)*               | Optional services to run.                                         |
-| `WIREGUARD_PRIVATE_KEY`              | required                | ProtonVPN WireGuard key with NAT-PMP enabled.                     |
-| `SERVER_COUNTRIES` / `SERVER_CITIES` | any                     | Server filters, comma-separated.                                  |
-| `QBT_WEBUI_PORT`                     | `8080`                  | qBittorrent Web UI port.                                          |
-| `PUID` / `PGID` / `UMASK`            | `1000` / `1000` / `002` | Owner and permissions of files the containers create.             |
-| `TZ`                                 | `Etc/UTC`               | Timezone, for example `Europe/London`.                            |
-| `BIND_ADDRESS`                       | `127.0.0.1`             | Host address the Web UIs are published on.                        |
-| `CONFIG_DIR`                         | `./config`              | Per-app settings and databases. Back this up.                     |
-| `DATA_DIR`                           | `./data`                | Torrents and media. Must be one filesystem for hardlinks to work. |
-| `WATCHTOWER_SCHEDULE`                | `0 0 4 * * *`           | When Watchtower checks for updates (6-field cron).                |
+| Variable                             | Default                 | Purpose                                                                                                                    |
+| ------------------------------------ | ----------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| `COMPOSE_PROFILES`                   | *(empty)*               | Optional services to run.                                                                                                  |
+| `WIREGUARD_PRIVATE_KEY`              | required                | ProtonVPN WireGuard key with NAT-PMP enabled.                                                                              |
+| `SERVER_COUNTRIES` / `SERVER_CITIES` | any                     | Server filters, comma-separated.                                                                                           |
+| `QBT_WEBUI_PORT`                     | `8080`                  | qBittorrent Web UI port.                                                                                                   |
+| `PUID` / `PGID` / `UMASK`            | `1000` / `1000` / `002` | Owner and permissions of files the containers create.                                                                      |
+| `TZ`                                 | `Etc/UTC`               | Timezone, for example `Europe/London`.                                                                                     |
+| `BIND_ADDRESS`                       | `127.0.0.1`             | Host address the Web UIs are published on.                                                                                 |
+| `EXTERNAL_NETWORK`                   | *(empty)*               | Name of a Docker network to use. Leave empty to use the default network.<br>This can be useful when using a reverse proxy. |
+| `CONFIG_DIR`                         | `./config`              | Per-app settings and databases. Back this up.                                                                              |
+| `DATA_DIR`                           | `./data`                | Torrents and media. Must be one filesystem for hardlinks to work.                                                          |
+| `CACHE_DIR`                          | `./.cache`              | Cache files. May be cleared when apps are stopped.                                                                         |
+| `WATCHTOWER_SCHEDULE`                | `0 0 4 * * *`           | When Watchtower checks for updates (6-field cron).                                                                         |
 
 If you leave a required value empty, Compose stops with an error that names
 the variable.

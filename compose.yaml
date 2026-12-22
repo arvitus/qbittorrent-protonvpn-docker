@@ -24,3 +24,8 @@ include:
   - { path: services/seerr.yaml, project_directory: . }
   # Maintenance
   - { path: services/watchtower.yaml, project_directory: . }
+
+networks:
+  shared:
+    name: ${EXTERNAL_NETWORK:-}
+    external: ${${EXTERNAL_NETWORK:+true}:-false}

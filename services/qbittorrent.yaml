@@ -6,6 +6,7 @@ services:
     image: lscr.io/linuxserver/qbittorrent:latest
     container_name: qbittorrent
     network_mode: service:gluetun
+    networks: !reset []
     depends_on:
       gluetun:
         condition: service_healthy
