@@ -4,8 +4,6 @@ services:
   # Settings every container gets.
   base:
     restart: unless-stopped
-    networks:
-      - shared
     environment:
       TZ: ${TZ:-Etc/UTC}
     logging:
