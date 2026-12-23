@@ -11,3 +11,8 @@ services:
     volumes:
       - ${CONFIG_DIR:-./config}/bazarr:/config
       - ${DATA_DIR:-./data}/media:/data/media
+    healthcheck:
+      test: [CMD, curl, -fsS, -o, /dev/null, "http://localhost:${BAZARR_PORT:-6767}/api"]
+      interval: 30s
+      timeout: 5s
+      start_period: 60s
