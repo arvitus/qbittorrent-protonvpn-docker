@@ -9,6 +9,7 @@
 
 include:
   # Network configuration: either the default network or an external one.
+  # Two files and variable substitution as hack for conditional imports.
   - { path: "services/_network${EXTERNAL_NETWORK:+_external}.yaml", project_directory: . }
   # Core: always on
   - { path: services/gluetun.yaml, project_directory: . }
